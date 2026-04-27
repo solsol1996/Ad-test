@@ -1,0 +1,103 @@
+body {
+    margin: 0;
+    font-family: sans-serif;
+}
+
+#fon1 {
+    height: 100vh;
+    width: 100vw;
+    background-color: black;
+    display: none;
+    opacity: 0.7;
+    position: fixed;
+    z-index: 10;
+}
+
+
+#cube {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px;
+    height: 300px;
+    background-color: dodgerblue;
+    display: none;
+    z-index: 20; /* Куб выше фона */
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+#btn {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 100;
+    
+    /* Размеры и форма */
+    width: 120px;
+    height: 80px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    
+    /* Фон: стильный темный градиент */
+    background: linear-gradient(135deg, #1e1e1e 0%, #111 100%);
+    color: white;
+    
+    /* Flexbox: ставим иконку и текст друг под другом */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    
+    cursor: pointer;
+    transition: all 0.3s ease; /* Плавность анимации */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+/* Эффект при наведении */
+#btn:hover {
+    transform: translateY(-2px); /* Кнопка чуть подпрыгивает */
+    background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+    box-shadow: 0 15px 25px rgba(0,0,0,0.5), 0 0 10px rgba(30, 144, 255, 0.2);
+    border-color: rgba(30, 144, 255, 0.5); /* Синеватая рамка при наведении */
+}
+
+/* Рисуем иконку "бургер" на чистом CSS */
+.btn-icon {
+    width: 24px;
+    height: 2px;
+    background: #00d2ff; /* Цвет иконки */
+    position: relative;
+    transition: 0.3s;
+}
+
+.btn-icon::before, .btn-icon::after {
+    content: "";
+    position: absolute;
+    width: 24px;
+    height: 2px;
+    background: #00d2ff;
+    left: 0;
+    transition: 0.3s;
+}
+
+.btn-icon::before { top: -8px; } /* Верхняя палочка */
+.btn-icon::after { top: 8px; }   /* Нижняя палочка */
+
+/* Стиль текста под иконкой */
+.btn-text {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Маленькая фишка: когда меню открыто, иконка превращается в крестик */
+.active .btn-icon { background: transparent; }
+.active .btn-icon::before { transform: rotate(45deg); top: 0; }
+.active .btn-icon::after { transform: rotate(-45deg); top: 0; }
